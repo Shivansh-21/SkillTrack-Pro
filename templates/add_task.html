@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Add Task | SkillTrack{% endblock %}
+{% block content %}
+<div class="form-card card mx-auto"><div class="card-body p-4 p-md-5"><p class="text-primary fw-semibold">PRACTICE WITH PURPOSE</p><h1 class="h2 mb-4">Add a preparation task</h1><form method="POST" novalidate>{{ form.hidden_tag() }}<div class="mb-3">{{ form.title.label(class="form-label") }}{{ form.title(class="form-control", placeholder="For example: Solve two array problems") }}{% for error in form.title.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}</div><div class="mb-4">{{ form.category.label(class="form-label") }}{{ form.category(class="form-select") }}</div>{{ form.submit(class="btn btn-primary") }} <a class="btn btn-outline-secondary ms-2" href="{{ url_for('dashboard') }}">Cancel</a></form></div></div>
+{% endblock %}
