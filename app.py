@@ -41,7 +41,8 @@ def login_required(view):
 
 @app.context_processor
 def inject_current_user():
-    return {"current_user": current_user()}
+    # Shared template values: every POST form, including logout, needs a CSRF token.
+    return {"current_user": current_user(), "action_form": ActionForm()}
 
 
 @app.route("/register", methods=["GET", "POST"])
